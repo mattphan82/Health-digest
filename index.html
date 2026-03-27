@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="supported-color-schemes" content="light dark"/>
+<title>Rently Weekly Health Digest</title>
+<style>
+  body{margin:0;padding:40px 0;background:#f9fafb;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:600px;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb}
+
+  /* Header */
+  .hdr{background:#2b4790;padding:32px 40px;display:flex;justify-content:space-between;align-items:center}
+  .hdr-logo{display:flex;align-items:center;gap:10px}
+  .hdr-logo-icon{width:28px;height:28px;background:#FF6902;border-radius:6px;display:flex;align-items:center;justify-content:center}
+  .hdr-logo-text{color:#fff;font-size:18px;font-weight:700;letter-spacing:-.3px}
+  .hdr-right{text-align:right}
+  .hdr-title{color:#fff;font-size:14px;font-weight:600}
+  .hdr-date{color:rgba(255,255,255,.6);font-size:12px;margin-top:4px}
+
+  /* Body */
+  .body{padding:32px 40px}
+  .greeting{font-size:22px;font-weight:800;color:#111827;margin:0 0 24px;line-height:1.3}
+
+  /* Section cards — AskNicely style */
+  .section-card{border:1px solid #e5e7eb;border-radius:12px;padding:24px;margin-bottom:16px}
+  .section-header{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+  .section-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .section-title{font-size:16px;font-weight:800;color:#111827}
+
+  /* Hero metric */
+  .hero-metric{text-align:center;margin-bottom:16px}
+  .hero-val{font-size:56px;font-weight:800;line-height:1;letter-spacing:-2px;color:#111827;display:inline}
+  .hero-delta{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;margin-left:8px;vertical-align:middle}
+  .delta-up{color:#16a34a}
+  .delta-down{color:#dc2626}
+  .delta-label{font-size:13px;color:#6b7280;font-weight:400}
+  .hero-context{font-size:14px;color:#374151;text-align:center;margin-top:12px;line-height:1.5}
+  .hero-context strong{font-weight:700}
+  .hero-context .highlight-good{color:#16a34a;font-weight:700}
+  .hero-context .highlight-bad{color:#dc2626;font-weight:700}
+
+  /* Full-width CTA button inside cards */
+  .card-cta{display:block;width:100%;padding:12px 0;background:#2b4790;color:#fff;font-size:14px;font-weight:700;border-radius:8px;text-decoration:none;text-align:center;margin-top:20px;border:none;cursor:pointer}
+  .card-cta:hover{opacity:.9}
+
+  /* Recommended actions list */
+  .action-item{font-size:14px;color:#374151;line-height:1.5;padding:8px 0;display:flex;align-items:baseline;gap:8px}
+  .action-item + .action-item{border-top:1px solid #f3f4f6}
+  .action-bullet{width:6px;height:6px;border-radius:3px;background:#dc2626;flex-shrink:0;margin-top:6px}
+  .action-count{font-weight:700;color:#dc2626}
+  .action-warn .action-bullet{background:#d97706}
+  .action-warn .action-count{color:#d97706}
+
+  /* Scorecard */
+  .score-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #f3f4f6}
+  .score-row:last-child{border-bottom:none}
+  .score-name{font-size:14px;font-weight:600;color:#374151}
+  .score-right{display:flex;align-items:center;gap:12px}
+  .score-val{font-size:14px;font-weight:700;color:#374151}
+  .score-delta{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600}
+
+  /* Community detail table */
+  .comm-tbl{width:100%;border-collapse:collapse;margin-top:16px}
+  .comm-tbl th{text-align:left;padding:10px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;background:#f9fafb;border-bottom:1px solid #e5e7eb}
+  .comm-tbl th:not(:first-child){text-align:center}
+  .comm-tbl td{padding:10px 12px;font-size:13px;font-weight:500;color:#374151;border-bottom:1px solid #f3f4f6;vertical-align:middle}
+  .comm-tbl tbody tr:last-child td{border-bottom:none}
+  .comm-name{font-weight:700;color:#374151;font-size:13px}
+  .comm-region{font-size:10px;font-weight:500;color:#6b7280;display:block;margin-top:1px}
+
+  .dot{width:20px;height:20px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+  .dot svg{width:12px;height:12px}
+  .dot-pass{background:#dcfce7}
+  .dot-fail{background:#fee1e1}
+  .check-cell{display:flex;align-items:center;gap:5px;justify-content:center}
+  .check-reason{font-size:10px;font-weight:500;text-align:left}
+  .reason-pass{color:#6b7280}
+  .reason-fail{color:#dc2626}
+
+  .st{font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px;white-space:nowrap;display:inline-block}
+  .st-good{background:#dcfce7;color:#16a34a}
+  .st-warn{background:#fef3c7;color:#d97706}
+  .st-bad{background:#fee1e1;color:#dc2828}
+
+  /* Footer */
+  .footer{padding:24px 40px;text-align:center;background:#fff;border-top:1px solid #f3f4f6}
+  .footer-logo{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px}
+  .footer-logo-icon{width:16px;height:16px;background:#FF6902;border-radius:4px;display:flex;align-items:center;justify-content:center}
+  .footer-logo-text{font-size:13px;font-weight:700;color:#111827}
+  .footer-text{font-size:11px;color:#6b7280;margin:0 0 4px}
+  .footer-links{font-size:11px;color:#6b7280}
+  .footer-links a{color:#4b5563;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="hdr">
+    <div class="hdr-logo">
+      <img src="rently-primary-logo.svg" alt="Rently" height="28" style="height:28px;width:auto;filter:brightness(0) invert(1)">
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-title">Weekly Health Digest</div>
+      <div class="hdr-date">Week of March 9, 2026</div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+    <h1 class="greeting">Sarah, here's your Weekly Health Digest</h1>
+
+    <!-- ============================= -->
+    <!-- 1. This Week's Summary        -->
+    <!-- ============================= -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:#eef2fb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2b4790" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <span class="section-title">This Week's Summary</span>
+      </div>
+
+      <div class="hero-metric">
+        <span class="hero-val">78%</span>
+        <span class="hero-delta delta-up">&#8593; 5% <span class="delta-label">vs last week</span></span>
+      </div>
+
+      <p class="hero-context">Your portfolio passed <strong class="highlight-good">14 of 18 checks</strong> across 6 communities this week.</p>
+
+      <a href="/portfolio-health" class="card-cta">View Portfolio Health</a>
+    </div>
+
+    <!-- ============================= -->
+    <!-- 2. Recommended Actions        -->
+    <!-- ============================= -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fef2f2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+        <span class="section-title">Recommended Actions</span>
+      </div>
+
+      <div class="action-item">
+        <div class="action-bullet"></div>
+        <div>You have <span class="action-count">2 communities</span> with PMS Source not connected</div>
+      </div>
+      <div class="action-item">
+        <div class="action-bullet"></div>
+        <div>You have <span class="action-count">1 community</span> with no lease data in 14 days</div>
+      </div>
+      <div class="action-item">
+        <div class="action-bullet"></div>
+        <div>You have <span class="action-count">1 community</span> with 0 tours from community link</div>
+      </div>
+
+      <a href="/portfolio-health?filter=needs-attention" class="card-cta">Take Recommended Actions</a>
+    </div>
+
+    <!-- ============================= -->
+    <!-- 3. Scorecard                  -->
+    <!-- ============================= -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:#eef2fb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2b4790" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 9l-5 5-2-2-4 4"/></svg></div>
+        <span class="section-title">Scorecard</span>
+      </div>
+
+      <div class="score-row">
+        <span class="score-name">Lease Data</span>
+        <div class="score-right">
+          <span class="score-val">5/6 passing</span>
+          <span class="score-delta delta-up">&#8593; 1</span>
+        </div>
+      </div>
+      <div class="score-row">
+        <span class="score-name">PMS Source</span>
+        <div class="score-right">
+          <span class="score-val">4/6 passing</span>
+          <span class="score-delta delta-down">&#8595; 1</span>
+        </div>
+      </div>
+      <div class="score-row">
+        <span class="score-name">Tour Link</span>
+        <div class="score-right">
+          <span class="score-val">5/6 passing</span>
+          <span class="score-delta delta-up">&#8593; 2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================= -->
+    <!-- 4. Community Detail           -->
+    <!-- ============================= -->
+    <div class="section-card" style="padding:24px 16px">
+      <div class="section-header" style="padding:0 8px">
+        <div class="section-icon" style="background:#eef2fb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2b4790" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div>
+        <span class="section-title">Community Detail</span>
+      </div>
+
+      <table class="comm-tbl">
+        <thead><tr><th>Community</th><th>Lease Data</th><th>PMS Source</th><th>Tour Link</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="comm-name">Parkview at Midtown</div><span class="comm-region">Northeast · Knock</span></td>
+            <td><div class="check-cell"><div class="dot dot-fail"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M4 4L12 12" stroke="#DC2828" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-fail">No leases in 14 days</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-fail"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M4 4L12 12" stroke="#DC2828" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-fail">Not connected</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">18 tours/wk</span></div></td>
+            <td><span class="st st-bad">At Risk</span></td>
+          </tr>
+          <tr>
+            <td><div class="comm-name">Harbor View Residences</div><span class="comm-region">Northeast · Entrata</span></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">5 leases/wk</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">Connected</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-fail"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M4 4L12 12" stroke="#DC2828" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-fail">0 tours</span></div></td>
+            <td><span class="st st-warn">Moderate</span></td>
+          </tr>
+          <tr>
+            <td><div class="comm-name">Cobalt Springs</div><span class="comm-region">Southwest · Yardi</span></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">9 leases/wk</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-fail"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M4 4L12 12" stroke="#DC2828" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-fail">Not connected</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">22 tours/wk</span></div></td>
+            <td><span class="st st-warn">Moderate</span></td>
+          </tr>
+          <tr>
+            <td><div class="comm-name">Sunstone Villas</div><span class="comm-region">Southwest · RealPage</span></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">11 leases/wk</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">Connected</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">29 tours/wk</span></div></td>
+            <td><span class="st st-good">Healthy</span></td>
+          </tr>
+          <tr>
+            <td><div class="comm-name">Lake Drive Lofts</div><span class="comm-region">Southeast · Yardi</span></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">12 leases/wk</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">Connected</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">34 tours/wk</span></div></td>
+            <td><span class="st st-good">Healthy</span></td>
+          </tr>
+          <tr>
+            <td><div class="comm-name">Sunset Ridge</div><span class="comm-region">Midwest · RealPage</span></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">8 leases/wk</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">Connected</span></div></td>
+            <td><div class="check-cell"><div class="dot dot-pass"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.71427L5.85714 11.5714L13 4.42856" stroke="#16A34A" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-reason reason-pass">21 tours/wk</span></div></td>
+            <td><span class="st st-good">Healthy</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-logo">
+      <img src="rently-primary-logo.svg" alt="Rently" height="20" style="height:20px;width:auto">
+    </div>
+    <p class="footer-text">You're receiving this because you manage communities on Rently.</p>
+    <p class="footer-links"><a href="#">Manage preferences</a> · <a href="#">Unsubscribe</a></p>
+  </div>
+</div>
+</body>
+</html>
